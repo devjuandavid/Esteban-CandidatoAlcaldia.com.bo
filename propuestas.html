@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuestas | ESTEBAN - Candidato a la Alcaldía de El Alto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        }
+        
+        /* Header inicialmente transparente */
+        header {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        /* Header al hacer scroll */
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Estilos del menú */
+        nav ul li a {
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu {
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Logo con sombra para mejor visibilidad */
+        .logo-text, .logo-dot {
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* CORREGIDO: Estilos del menú móvil cuando está activo */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #010a11 !important; /* Color solicitado */
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li a {
+                color: white !important; /* Letras blancas sobre fondo #010a11 */
+                padding: 15px 30px;
+                display: block;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                text-shadow: none;
+            }
+            
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: var(--accent) !important;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+        }
+        
+        /* Hero Propuestas con color de fondo solicitado */
+        .hero-interna {
+            margin-top: 0;
+            padding: 0;
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .hero-interna-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: #010a11; /* Color de fondo solicitado */
+        }
+        
+        .hero-interna-background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-interna-background-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .hero-interna-background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(1, 10, 17, 0.85); /* Color de fondo con opacidad */
+            z-index: 2;
+        }
+        
+        .hero-interna-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            text-align: center;
+        }
+        
+        .hero-interna-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 4.5rem;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-interna-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Contenedor de partículas */
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+        
+        /* Propuestas */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .pilares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pilar {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .pilar:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pilar-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .pilar h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .pilar p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* BOTÓN DE DESCARGA MEJORADO Y MÁS LLAMATIVO */
+        .plan-completo {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(30, 64, 175, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-completo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .plan-completo h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .plan-completo p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-download::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.6);
+            background: #fbbf24;
+        }
+        
+        .btn-download:hover::before {
+            left: 100%;
+        }
+        
+        .btn-download i {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-download:hover i {
+            transform: translateY(3px);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .footer-col p, .footer-col li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-col i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-interna-title {
+                font-size: 4rem;
+            }
+        }
+        
+        @media (max-width: 968px) {
+            .hero-interna-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-interna-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .pilares {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-interna {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .hero-interna-title {
+                font-size: 3rem;
+            }
+            
+            .hero-interna-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .pilares {
+                grid-template-columns: 1fr;
+            }
+            
+            .plan-completo h3 {
+                font-size: 1.7rem;
+            }
+            
+            .btn-download {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-interna {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .hero-interna-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-interna-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-interna-content {
+                padding: 0 20px;
+            }
+            
+            .pilar {
+                padding: 30px 20px;
+            }
+            
+            .plan-completo {
+                padding: 30px 15px;
+            }
+            
+            .plan-completo h3 {
+                font-size: 1.5rem;
+            }
+            
+            .btn-download {
+                padding: 16px 30px;
+                font-size: 1rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text"></div>
+                <div class="logo-dot"></div>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="biografia.html">Biografía</a></li>
+                    <li><a href="propuestas.html" class="active">Propuestas</a></li>
+                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="participa.html">Participa</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Propuestas -->
+    <section class="hero-interna">
+        <div class="hero-interna-background">
+            <div class="hero-interna-background-image">
+                <!-- Puedes cambiar esta imagen por una relacionada con propuestas -->
+                
+            </div>
+            <div class="hero-interna-background-overlay"></div>
+        </div>
+        
+        <!-- Partículas JS -->
+        <div id="particles-js"></div>
+        
+        <div class="container hero-interna-content">
+            <h1 class="hero-interna-title">Propuestas</h1>
+            <p class="hero-interna-subtitle">Conoce mi plan de gobierno para transformar El Alto</p>
+        </div>
+    </section>
+
+    <!-- Propuestas -->
+    <section id="propuestas" class="section propuestas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mi Plan para El Alto</h2>
+            </div>
+            <div class="pilares">
+                <div class="pilar">
+                    <div class="pilar-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Seguridad Ciudadana</h3>
+                    <p>Implementaremos un sistema integral de seguridad con más policías, cámaras de vigilancia y programas de prevención del delito.</p>
+                    <a href="#" class="btn btn-primary">Ver Detalles</a>
+                </div>
+                <div class="pilar">
+                    <div class="pilar-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Desarrollo Económico</h3>
+                    <p>Impulsaremos el emprendimiento local, atraeremos inversiones y generaremos empleos dignos para los alteños.</p>
+                    <a href="#" class="btn btn-primary">Ver Detalles</a>
+                </div>
+                <div class="pilar">
+                    <div class="pilar-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Transporte y Vialidad</h3>
+                    <p>Modernizaremos el sistema de transporte público y mejoraremos la infraestructura vial para una movilidad eficiente.</p>
+                    <a href="#" class="btn btn-primary">Ver Detalles</a>
+                </div>
+                <div class="pilar">
+                    <div class="pilar-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Servicios Básicos</h3>
+                    <p>Garantizaremos el acceso universal a agua potable, alcantarillado y energía eléctrica en todos los distritos.</p>
+                    <a href="#" class="btn btn-primary">Ver Detalles</a>
+                </div>
+                <div class="pilar">
+                    <div class="pilar-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Educación y Salud</h3>
+                    <p>Fortaleceremos nuestras escuelas y centros de salud, mejorando su infraestructura y calidad de atención.</p>
+                    <a href="#" class="btn btn-primary">Ver Detalles</a>
+                </div>
+                <div class="pilar">
+                    <div class="pilar-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Medio Ambiente</h3>
+                    <p>Implementaremos programas de reciclaje, áreas verdes y control de la contaminación para un El Alto sostenible.</p>
+                    <a href="#" class="btn btn-primary">Ver Detalles</a>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN DE DESCARGA MEJORADA -->
+            <div class="plan-completo">
+                <h3>Descarga el Plan Completo</h3>
+                <p>Obtén el documento completo con todas las propuestas detalladas para transformar El Alto</p>
+                <a href="documentos/Plan de Gobierno Municipal 2026-2030_ Esteban Alfredo Pati Pari.pdf" class="btn-download" download>
+                    <i class="fas fa-download"></i>
+                    DESCARGAR PLAN COMPLETO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ESTEBAN</h3>
+                    <p>Candidato a la Alcaldía de El Alto</p>
+                    <p>Un futuro mejor para todos los alteños</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="biografia.html"><i class="fas fa-chevron-right"></i> Biografía</a></li>
+                        <li><a href="propuestas.html"><i class="fas fa-chevron-right"></i> Propuestas</a></li>
+                        <li><a href="noticias.html"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="participa.html"><i class="fas fa-chevron-right"></i> Participa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal y Transparencia</h3>
+                     <!--<ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Transparencia de Campaña</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Financiamiento</a></li>
+                    </ul><!-->
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nº 1084, Av. Raúl Otero Reich , z/ San Juan 24 de junio
+                                    Ciudad de El Alto</li>
+                        <li><i class="fas fa-map"></i> Distrito 8, El Alto</li>
+                        <li><i class="fas fa-envelope"></i> patiesteban810@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (591) 74029917</li>
+                        <li><i class="fas fa-phone"></i> (591) 2 836498</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ESTEBAN - Candidato a la Alcaldía de El Alto. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.remove('active');
+            });
+        });
+
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Configuración de partículas JS (exactamente como en tu portafolio)
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 128,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    },
+                    "image": {
+                        "src": "img/github.svg",
+                        "width": 100,
+                        "height": 100
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 11.048066982851818,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": false,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+     <style>
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    border-radius: 50px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.whatsapp-float i {
+    color: white;
+    font-size: 30px;
+}
+</style>
+
+<!-- Agrega Font Awesome en el <head> de tu página -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<a href="https://wa.me/+59174029917" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

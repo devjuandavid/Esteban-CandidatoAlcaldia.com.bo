@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participa | ESTEBAN - Candidato a la Alcaldía de El Alto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        }
+        
+        /* Header inicialmente transparente */
+        header {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        /* Header al hacer scroll */
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* CAMBIO: Estilos del menú - LETRAS BLANCAS COMO SOLICITADO */
+        nav ul li a {
+            color: white !important; /* Letras blancas */
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent) !important;
+        }
+        
+        .mobile-menu {
+            color: white !important; /* Icono blanco */
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Logo con sombra para mejor visibilidad */
+        .logo-text, .logo-dot {
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        
+        /* CORREGIDO: Estilos del menú móvil cuando está activo */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #010a11 !important; /* Color solicitado */
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li a {
+                color: white !important; /* Letras blancas sobre fondo #010a11 */
+                padding: 15px 30px;
+                display: block;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                text-shadow: none;
+            }
+            
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: var(--accent) !important;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+        }
+        
+        /* Hero section con texto a la DERECHA - IGUAL QUE OTRAS PÁGINAS */
+        .hero {
+            margin-top: 0;
+            padding: 0;
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* NUEVO: Efecto 3D mejorado para la imagen de fondo */
+        .hero-background-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: floating3d 20s infinite ease-in-out;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        /* Animación 3D mejorada con más movimiento */
+        @keyframes floating3d {
+            0% {
+                transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1) translateX(0) translateY(0);
+            }
+            25% {
+                transform: perspective(1000px) rotateX(2deg) rotateY(3deg) scale(1.05) translateX(-5px) translateY(2px);
+            }
+            50% {
+                transform: perspective(1000px) rotateX(-1deg) rotateY(5deg) scale(1.03) translateX(3px) translateY(-3px);
+            }
+            75% {
+                transform: perspective(1000px) rotateX(1deg) rotateY(-2deg) scale(1.04) translateX(-2px) translateY(4px);
+            }
+            100% {
+                transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1) translateX(0) translateY(0);
+            }
+        }
+        
+        /* MODIFICADO: Overlay más oscuro en el lado derecho para mejor contraste del texto */
+        .hero-background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                rgba(15, 23, 42, 0.1) 0%, 
+                rgba(15, 23, 42, 0.3) 40%,
+                rgba(15, 23, 42, 0.7) 70%,
+                rgba(15, 23, 42, 0.85) 100%
+            );
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            color: white;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* MODIFICADO: Reducir ancho del texto y aumentar margen derecho */
+        .hero-text-content {
+            max-width: 550px; /* Reducido de 650px */
+            text-align: right;
+            margin-right: 40px; /* Aumentado para alejar del rostro */
+            padding-left: 40px;
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 4rem; /* Reducido ligeramente */
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.6rem; /* Reducido ligeramente */
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            padding-right: 0;
+            display: inline-block;
+        }
+        
+        .hero-subtitle::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 40px;
+            background: var(--accent);
+        }
+        
+        .hero-lema {
+            font-size: 1.2rem; /* Reducido ligeramente */
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            line-height: 1.7;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+            font-weight: 400;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-accent:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .btn-secondary:hover {
+            background: transparent;
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        /* NUEVO: Sección de contenido para móviles */
+        .mobile-content {
+            display: none;
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .mobile-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .mobile-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .mobile-lema {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .mobile-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .mobile-btns .btn {
+            padding: 12px 25px;
+            font-size: 0.9rem;
+        }
+        
+        .mobile-btns .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .mobile-btns .btn-accent {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Sección Participa */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .participa-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .participa-item {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .participa-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .participa-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .participa-item p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        /* RESTAURADO: Estilo original de los formularios */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+        
+        .materiales {
+            margin-top: 60px;
+        }
+        
+        .materiales-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .material-item {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .material-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .material-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .material-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .material-item p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .testimonios {
+            margin-top: 80px;
+        }
+        
+        .testimonio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonio-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .testimonio-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+        }
+        
+        .testimonio-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .testimonio-item p {
+            font-style: italic;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .footer-col p, .footer-col li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-col i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-text-content {
+                max-width: 500px;
+                margin-right: 30px;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 968px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .hero-lema {
+                font-size: 1.1rem;
+            }
+            
+            .hero-text-content {
+                max-width: 450px;
+                margin-right: 20px;
+            }
+            
+            .participa-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .hero-content {
+                display: none; /* Ocultamos el texto superpuesto en móviles */
+            }
+            
+            .mobile-content {
+                display: block; /* Mostramos la sección móvil */
+            }
+            
+            .hero-background-overlay {
+                background: linear-gradient(
+                    to bottom, 
+                    rgba(15, 23, 42, 0.3) 0%, 
+                    rgba(15, 23, 42, 0.5) 100%
+                );
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .participa-item {
+                padding: 30px 20px;
+            }
+            
+            .materiales-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .mobile-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .mobile-lema {
+                font-size: 1rem;
+            }
+            
+            .mobile-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mobile-btns .btn {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+            
+            .materiales-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text"></div>
+                <div class="logo-dot"></div>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="biografia.html">Biografía</a></li>
+                    <li><a href="propuestas.html">Propuestas</a></li>
+                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="participa.html" class="active">Participa</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section CON TEXTO A LA DERECHA - IGUAL QUE OTRAS PÁGINAS -->
+    <section id="inicio" class="hero">
+        <div class="hero-background">
+            <!-- CORREGIDO: Imagen que ocupa todo el ancho -->
+            <div class="hero-background-image">
+                <img src="img/ciudad.png" alt="ESTEBAN - Candidato a la Alcaldía de El Alto">
+            </div>
+            <!-- MODIFICADO: Overlay más oscuro en el lado derecho -->
+            <div class="hero-background-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <!-- MODIFICADO: Contenedor de texto más estrecho y con más margen derecho -->
+            <div class="hero-text-content">
+                <h1 class="hero-title">Participa</h1>
+                <div class="hero-subtitle">Únete al Cambio</div>
+                <p class="hero-lema">Tu apoyo es fundamental para construir el cambio que El Alto necesita. Sé parte de esta transformación y ayúdanos a llegar a más personas.</p>
+                <div class="hero-btns">
+                    <a href="#voluntariado" class="btn btn-primary">SER VOLUNTARIO</a>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Contenido para móviles -->
+    <section class="mobile-content">
+        <div class="container">
+            <h1 class="mobile-title">Participa</h1>
+            <div class="mobile-subtitle">Únete al Cambio</div>
+            <p class="mobile-lema">Tu apoyo es fundamental para construir el cambio que El Alto necesita. Sé parte de esta transformación y ayúdanos a llegar a más personas.</p>
+            <div class="mobile-btns">
+                <a href="#voluntariado" class="btn btn-primary">SER VOLUNTARIO</a>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Participa -->
+    <section id="participa" class="section participa">
+        <div class="container">
+            <div class="section-title">
+                <h2>Únete al Cambio</h2>
+            </div>
+            <div class="participa-content">
+                <div id="voluntariado" class="participa-item">
+                    <h3>Voluntariado</h3>
+                    <p>Tu apoyo es fundamental para el cambio. Únete a nuestro equipo de voluntarios y sé parte de esta transformación.</p>
+                    <form class="voluntario-form">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" placeholder="Tu nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" placeholder="tu.correo@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" placeholder="Tu número de teléfono">
+                        </div>
+                        <div class="form-group">
+                            <label for="distrito">Distrito</label>
+                            <select id="distrito" required>
+                                <option value="">Selecciona tu distrito</option>
+                                <option value="1">Distrito 1</option>
+                                <option value="2">Distrito 2</option>
+                                <option value="3">Distrito 3</option>
+                                <option value="4">Distrito 4</option>
+                                <option value="5">Distrito 5</option>
+                                <option value="6">Distrito 6</option>
+                                <option value="7">Distrito 7</option>
+                                <option value="8">Distrito 8</option>
+                                <option value="9">Distrito 9</option>
+                                <option value="10">Distrito 10</option>
+                                <option value="11">Distrito 11</option>
+                                <option value="12">Distrito 12</option>
+                                <option value="13">Distrito 13</option>
+                                <option value="14">Distrito 14</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="actividad">¿En qué te gustaría ayudar?</label>
+                            <select id="actividad" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="distribucion">Distribución de material</option>
+                                <option value="llamadas">Llamadas telefónicas</option>
+                                <option value="redes">Redes sociales</option>
+                                <option value="eventos">Organización de eventos</option>
+                                <option value="puerta">Campaña puerta a puerta</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="disponibilidad">Disponibilidad de tiempo</label>
+                            <select id="disponibilidad" required>
+                                <option value="">Selecciona tu disponibilidad</option>
+                                <option value="fin_semana">Fines de semana</option>
+                                <option value="entre_semana">Entre semana</option>
+                                <option value="ambos">Ambos</option>
+                                <option value="ocasional">Ocasionalmente</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Unirme como Voluntario</button>
+                    </form>
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ESTEBAN</h3>
+                    <p>Candidato a la Alcaldía de El Alto</p>
+                    <p>Un futuro mejor para todos los alteños</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="biografia.html"><i class="fas fa-chevron-right"></i> Biografía</a></li>
+                        <li><a href="propuestas.html"><i class="fas fa-chevron-right"></i> Propuestas</a></li>
+                        <li><a href="noticias.html"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="participa.html"><i class="fas fa-chevron-right"></i> Participa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal y Transparencia</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Transparencia de Campaña</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Financiamiento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nº 1084, Av. Raúl Otero Reich, z/ San Juan 24 de junio, Ciudad de El Alto</li>
+                        <li><i class="fas fa-map"></i> Distrito 8, El Alto</li>
+                        <li><i class="fas fa-envelope"></i> patiesteban810@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (591) 74029917</li>
+                        <li><i class="fas fa-phone"></i> (591) 2 836498</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ESTEBAN - Candidato a la Alcaldía de El Alto. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.remove('active');
+            });
+        });
+
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+     <style>
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    border-radius: 50px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.whatsapp-float i {
+    color: white;
+    font-size: 30px;
+}
+</style>
+
+<!-- Agrega Font Awesome en el <head> de tu página -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<a href="https://wa.me/+59174029917" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

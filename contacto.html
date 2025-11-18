@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | ESTEBAN - Candidato a la Alcaldía de El Alto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        }
+        
+        /* Header inicialmente transparente - FIXED */
+        header {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        /* Header al hacer scroll */
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Estilos del menú */
+        nav ul li a {
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu {
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Logo con sombra para mejor visibilidad */
+        .logo-text, .logo-dot {
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* CORREGIDO: Estilos del menú móvil cuando está activo */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #010a11 !important;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li a {
+                color: white !important;
+                padding: 15px 30px;
+                display: block;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                text-shadow: none;
+            }
+            
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: var(--accent) !important;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+        }
+
+        /* Hero Contacto con imagen de fondo */
+        .hero-contacto {
+            margin-top: 0;
+            padding: 0;
+            height: 50vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-contacto-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-contacto-background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-contacto-background-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .hero-contacto-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 2;
+        }
+        
+        .hero-contacto-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            color: white;
+        }
+        
+        .hero-contacto-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-contacto-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+        }
+
+        /* Estilos de contacto */
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 60px;
+        }
+        
+        .contacto-info {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contacto-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+        
+        .redes-sociales {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .red-social {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .red-social:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            border-radius: 50px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .whatsapp-float i {
+            color: white;
+            font-size: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contacto-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero-contacto-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-contacto-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-contacto {
+                height: 40vh;
+                min-height: 300px;
+            }
+            
+            .hero-contacto-title {
+                font-size: 2rem;
+            }
+            
+            .hero-contacto-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .contacto-info,
+            .contacto-form {
+                padding: 30px 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-float i {
+                font-size: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-contacto {
+                height: 35vh;
+                min-height: 250px;
+            }
+            
+            .hero-contacto-content {
+                padding: 0 20px;
+            }
+            
+            .hero-contacto-title {
+                font-size: 1.8rem;
+            }
+            
+            .contacto-info,
+            .contacto-form {
+                padding: 25px 15px;
+            }
+            
+            .redes-sociales {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text"></div>
+                <div class="logo-dot"></div>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="biografia.html">Biografía</a></li>
+                    <li><a href="propuestas.html">Propuestas</a></li>
+                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="participa.html">Participa</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Contacto con imagen -->
+    <section class="hero-contacto">
+        <div class="hero-contacto-background">
+            <div class="hero-contacto-background-image">
+                <!-- Cambia esta imagen por la que desees -->
+                <img src="img/perfil derecho.png" alt="ESTEBAN - Contacto">
+            </div>
+            <div class="hero-contacto-overlay"></div>
+        </div>
+        
+        <div class="container hero-contacto-content">
+            <h1 class="hero-contacto-title">Contacto</h1>
+            <p class="hero-contacto-subtitle">Estamos aquí para escucharte. Tu opinión es importante para nosotros</p>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ponte en Contacto</h2>
+            </div>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Dirección de Sede Central:</strong><br>
+                    Nº 1084, Av. Raúl Otero Reich, z/ San Juan 24 de junio<br>
+                    Ciudad de El Alto</p>
+                    <p><i class="fas fa-phone"></i> <strong>Teléfono:</strong> (591) 74029917</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Correo electrónico:</strong> patiesteban810@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> <strong>Horario de atención:</strong><br>
+                    Lunes a Viernes: 8:00 - 20:00<br>
+                    Sábados: 9:00 - 18:00</p>
+                    
+                    <h3 style="margin-top: 40px;">Síguenos en redes sociales</h3>
+                    <div class="redes-sociales">
+                        <a href="#" class="red-social"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="red-social"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="red-social"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="red-social"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="red-social"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="red-social"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="contacto-form">
+                    <h3>Pregúntale al Candidato</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="contacto-nombre">Nombre completo</label>
+                            <input type="text" id="contacto-nombre" placeholder="Tu nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto-email">Correo electrónico</label>
+                            <input type="email" id="contacto-email" placeholder="tu.correo@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto-telefono">Teléfono</label>
+                            <input type="tel" id="contacto-telefono" placeholder="Tu número de teléfono">
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto-distrito">Distrito</label>
+                            <select id="contacto-distrito" required>
+                                <option value="">Selecciona tu distrito</option>
+                                <option value="1">Distrito 1</option>
+                                <option value="2">Distrito 2</option>
+                                <option value="3">Distrito 3</option>
+                                <option value="4">Distrito 4</option>
+                                <option value="5">Distrito 5</option>
+                                <option value="6">Distrito 6</option>
+                                <option value="7">Distrito 7</option>
+                                <option value="8">Distrito 8</option>
+                                <option value="9">Distrito 9</option>
+                                <option value="10">Distrito 10</option>
+                                <option value="11">Distrito 11</option>
+                                <option value="12">Distrito 12</option>
+                                <option value="13">Distrito 13</option>
+                                <option value="14">Distrito 14</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto-asunto">Asunto</label>
+                            <select id="contacto-asunto" required>
+                                <option value="">Selecciona el asunto</option>
+                                <option value="pregunta">Pregunta para el candidato</option>
+                                <option value="propuesta">Propuesta o idea</option>
+                                <option value="problema">Reportar problema en mi zona</option>
+                                <option value="evento">Invitación a evento</option>
+                                <option value="voluntariado">Interés en voluntariado</option>
+                                <option value="donacion">Consulta sobre donaciones</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto-mensaje">Mensaje</label>
+                            <textarea id="contacto-mensaje" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: flex-start; gap: 10px; font-weight: normal;">
+                                <input type="checkbox" required style="margin-top: 5px;">
+                                <span>Acepto la política de privacidad y autorizo el tratamiento de mis datos personales para los fines de la campaña.</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Mapa 
+            <div class="mapa" style="margin-top: 80px;">
+                <div class="section-title">
+                    <h2>Encuéntranos</h2>
+                </div>
+                <div style="background: var(--light); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); height: 400px;">
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); color: white;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                            <h3>Mapa de Ubicación</h3>
+                            <p>Nº 1084, Av. Raúl Otero Reich, z/ San Juan 24 de junio</p>
+                            <p>Distrito 8, El Alto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            -->
+            <!-- Preguntas Frecuentes -->
+            <div class="faq" style="margin-top: 80px;">
+                <div class="section-title">
+                    <h2>Preguntas Frecuentes</h2>
+                </div>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="margin-bottom: 20px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">¿Cómo puedo ser voluntario de la campaña?</h4>
+                        <p>Puedes registrarte como voluntario a través de nuestra página web en la sección "Participa", visitando cualquiera de nuestras sedes de campaña, o llamando al número de contacto principal.</p>
+                    </div>
+                    <div style="margin-bottom: 20px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">¿Qué tipo de donaciones aceptan?</h4>
+                        <p>Aceptamos donaciones económicas a través de transferencia bancaria, depósito en efectivo o pago móvil. Todas las donaciones son registradas y auditadas de acuerdo a la normativa electoral.</p>
+                    </div>
+                    <div style="margin-bottom: 20px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">¿Cómo puedo invitar al candidato a mi comunidad?</h4>
+                        <p>Puedes enviar una solicitud formal a través de nuestro formulario de contacto seleccionando la opción "Invitación a evento". Nuestro equipo evaluará la solicitud y se pondrá en contacto contigo.</p>
+                    </div>
+                    <div style="margin-bottom: 20px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">¿Dónde puedo conseguir material de campaña?</h4>
+                        <p>Puedes descargar material digital desde nuestra página web en la sección "Participa", o acercarte a cualquiera de nuestras sedes para recibir material impreso.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ESTEBAN</h3>
+                    <p>Candidato a la Alcaldía de El Alto</p>
+                    <p>Un futuro mejor para todos los alteños</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="biografia.html"><i class="fas fa-chevron-right"></i> Biografía</a></li>
+                        <li><a href="propuestas.html"><i class="fas fa-chevron-right"></i> Propuestas</a></li>
+                        <li><a href="noticias.html"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="participa.html"><i class="fas fa-chevron-right"></i> Participa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nº 1084, Av. Raúl Otero Reich, z/ San Juan 24 de junio</li>
+                        <li><i class="fas fa-map"></i> Distrito 8, El Alto</li>
+                        <li><i class="fas fa-envelope"></i> patiesteban810@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (591) 74029917</li>
+                        <li><i class="fas fa-phone"></i> (591) 2 836498</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ESTEBAN PATI - Candidato a la Alcaldía de El Alto. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/+59174029917" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.remove('active');
+            });
+        });
+
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

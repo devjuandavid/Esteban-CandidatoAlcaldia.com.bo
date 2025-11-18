@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biografía | ESTEBAN - Candidato a la Alcaldía de El Alto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        }
+        
+        /* Header inicialmente transparente */
+        header {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        /* Header al hacer scroll */
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Estilos del menú */
+        nav ul li a {
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu {
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Logo con sombra para mejor visibilidad */
+        .logo-text, .logo-dot {
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* CORREGIDO: Estilos del menú móvil cuando está activo */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #010a11 !important; /* Color solicitado */
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li a {
+                color: white !important; /* Letras blancas sobre fondo #010a11 */
+                padding: 15px 30px;
+                display: block;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                text-shadow: none;
+            }
+            
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: var(--accent) !important;
+            }
+            
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+        }
+        
+        /* Hero section con texto EXTREMADAMENTE a la IZQUIERDA */
+        .hero {
+            margin-top: 0;
+            padding: 0;
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* MODIFICADO: Imagen posicionada para mostrar solo el lado derecho */
+        .hero-background-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            object-position: 85% center; /* Muestra principalmente el lado derecho */
+        }
+        
+        /* MODIFICADO: Overlay completamente rediseñado - texto en franja izquierda oscura */
+        .hero-background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                rgba(15, 23, 42, 0.95) 0%, 
+                rgba(15, 23, 42, 0.95) 35%, 
+                rgba(15, 23, 42, 0.7) 40%,
+                rgba(15, 23, 42, 0.4) 50%,
+                rgba(15, 23, 42, 0.1) 65%,
+                transparent 80%
+            );
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px 0 60px; /* Padding izquierdo reducido */
+            color: white;
+            display: flex;
+            justify-content: flex-start;
+        }
+        
+        /* MODIFICADO: Texto MUY estrecho y pegado al borde izquierdo */
+        .hero-text-content {
+            max-width: 380px; /* MUY reducido */
+            text-align: left;
+            margin-left: 0; /* Pegado al borde */
+            padding-right: 20px;
+            margin-top: -50px; /* Subido un poco */
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem; /* Reducido */
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.4rem; /* Reducido */
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 25px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            padding-left: 15px;
+            display: inline-block;
+        }
+        
+        .hero-subtitle::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 35px;
+            background: var(--accent);
+        }
+        
+        .hero-lema {
+            font-size: 1.1rem; /* Reducido */
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+            font-weight: 400;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-accent:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+        
+        /* NUEVO: Sección de contenido para móviles */
+        .mobile-content {
+            display: none;
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .mobile-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .mobile-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .mobile-lema {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .mobile-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .mobile-btns .btn {
+            padding: 12px 25px;
+            font-size: 0.9rem;
+        }
+        
+        .mobile-btns .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .mobile-btns .btn-accent {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        /* Contenedor principal para las secciones con partículas */
+        .particles-sections {
+            position: relative;
+            background: #010a11; /* Color de fondo para las partículas */
+        }
+        
+        /* Contenedor de partículas para todas las secciones */
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Sección CONOCE A ESTEBAN - MEJORADA CON PARTÍCULAS */
+        .section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .conoce-esteban {
+            color: white;
+            overflow: hidden;
+        }
+        
+        .conoce-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .conoce-text h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 25px;
+        }
+        
+        .conoce-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+        
+        .conoce-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .conoce-image img:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Sección Denuncias - COMPLETAMENTE REDISEÑADA CON VIDEOS */
+        .denuncias {
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        .denuncias-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* NUEVO: Estilos para la sección de videos */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .video-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            overflow: hidden;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .video-item p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Sección Hoja de Vida - MEJORADA */
+        .hoja-vida {
+            color: white;
+        }
+        
+        .cv-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .cv-section {
+            padding: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .cv-section:last-child {
+            border-bottom: none;
+        }
+        
+        .cv-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .cv-section-title i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .cv-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .cv-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .cv-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .cv-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .cv-item .date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .cv-item p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .skill-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-col p, .footer-col li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-col ul li i {
+            margin-right: 10px;
+            color: var(--accent);
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .conoce-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .conoce-image {
+                order: -1;
+            }
+            
+            .videos-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .hero-content {
+                display: none;
+            }
+            
+            .mobile-content {
+                display: block;
+            }
+            
+            .hero-background-overlay {
+                background: linear-gradient(
+                    to bottom, 
+                    rgba(15, 23, 42, 0.3) 0%, 
+                    rgba(15, 23, 42, 0.5) 100%
+                );
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .conoce-text h3 {
+                font-size: 1.8rem;
+            }
+            
+            .conoce-text p {
+                font-size: 1rem;
+            }
+            
+            .cv-section {
+                padding: 30px 20px;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .mobile-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .mobile-lema {
+                font-size: 1rem;
+            }
+            
+            .mobile-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mobile-btns .btn {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text"></div>
+                <div class="logo-dot"></div>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="biografia.html" class="active">Biografía</a></li>
+                    <li><a href="propuestas.html">Propuestas</a></li>
+                    <li><a href="noticias.html">Noticias</a></li>
+                    <li><a href="participa.html">Participa</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section CON TEXTO EXTREMADAMENTE A LA IZQUIERDA -->
+    <section id="inicio" class="hero">
+        <div class="hero-background">
+            <!-- IMAGEN QUE OCUPA TODO EL ESPACIO -->
+            <div class="hero-background-image">
+                <img src="img/perfil.png" alt="ESTEBAN - Candidato a la Alcaldía de El Alto">
+            </div>
+            <!-- MODIFICADO: Overlay completamente rediseñado - texto en franja izquierda oscura -->
+            <div class="hero-background-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <!-- MODIFICADO: Contenedor de texto MUY estrecho y pegado al borde izquierdo -->
+            <div class="hero-text-content">
+                <h1 class="hero-title">BIOGRAFÍA</h1>
+                <div class="hero-subtitle">Conoce mi trayectoria</div>
+                <p class="hero-lema">Descubre los valores, experiencias y compromisos que guían mi trabajo por mi ciudad de El Alto y sus habitantes.</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Contenido para móviles -->
+    <section class="mobile-content">
+        <div class="container">
+            <h1 class="mobile-title">BIOGRAFÍA</h1>
+            <div class="mobile-subtitle">Conoce mi trayectoria</div>
+            <p class="mobile-lema">Descubre los valores, experiencias y compromisos que guían mi trabajo por mi ciudad de El Alto y sus habitantes.</p>
+            <div class="mobile-btns">
+                <a href="#bio-content" class="btn btn-primary">CONOCER MÁS</a>
+                <a href="propuestas.html" class="btn btn-accent">MIS PROPUESTAS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedor principal para todas las secciones con partículas -->
+    <div class="particles-sections">
+        <!-- Contenedor de partículas para todas las secciones -->
+        <div id="particles-js"></div>
+        
+        <!-- Sección CONOCE A ESTEBAN -->
+        <section class="section conoce-esteban">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Conoce a Esteban</h2>
+                </div>
+                <div class="conoce-content">
+                    <div class="conoce-text">
+                        <h3>Un Líder Comprometido con El Alto</h3>
+                        <p>Esteban Alfredo Pati Pari es un ingeniero en Petróleo, Gas y Procesos nacido el 8 de mayo de 1990 en la Provincia Murillo del Departamento de La Paz. Casado y residente del Distrito 8 de El Alto, ha dedicado su carrera profesional al servicio público con un enfoque en la transparencia, la innovación y el desarrollo sostenible.</p>
+                        <p>Como ex Secretario Departamental de Minería, Metalurgia e Hidrocarburos de la Gobernación de La Paz, demostró un compromiso inquebrantable con la lucha contra la corrupción y la defensa de los recursos naturales estratégicos del departamento.</p>
+                        <p>Esteban fundó y lideró el COMINGOB (Consejo Minero de Gobernaciones), logrando incrementar las recaudaciones de regalías del Departamento de La Paz en más del 100% mediante mecanismos eficientes de control y fiscalización.</p>
+                    </div>
+                    <div class="conoce-image">
+                        <img src="img/foto de perfil con lentes.jpeg" alt="Esteban Pati - Candidato a la Alcaldía de El Alto">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Denuncias - COMPLETAMENTE REDISEÑADA CON VIDEOS -->
+        <section class="section denuncias">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Denuncias de Corrupción</h2>
+                </div>
+                <div class="denuncias-intro">
+                    <p>Esteban Pati ha sido un firme defensor de la transparencia y la legalidad, realizando importantes denuncias ante la fiscalía que evidencian su compromiso con la lucha contra la corrupción. A continuación, puedes ver los videos de estas denuncias directamente en esta página.</p>
+                </div>
+                <div class="videos-grid">
+                    <div class="video-item">
+                        <div class="video-container">
+                            <video controls poster="img/poster-soborno.jpg">
+                                <source src="video/ESTEBAN PATTY FRENAN EXPORTACION ILEGAL DE ORO RED ATB.mp4" type="video/mp4">
+                                Tu navegador no soporta el elemento de video.
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Soborno de Cooperativistas</h3>
+                            <p>Denuncia ante la fiscalía por intento de soborno por parte de cooperativistas mineros de Arcopongo.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-container">
+                            <video controls poster="img/poster-oro.jpg">
+                                <source src="video/𝑬𝑵𝑻𝑹𝑬𝑽𝑰𝑺𝑻𝑨🎙_ Esteban Pati-Exsecretario Minería La Paz se perdió 131 Kg de oro incautados contrabando.mp4" type="video/mp4">
+                                Tu navegador no soporta el elemento de video.
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Incautación de 331 Kilos de Oro</h3>
+                            <p>Denuncia por la desaparición de 331 kilos de oro del depósito de GoldShine, valuados en $us18 MM.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-container">
+                            <video controls poster="img/KATARYGOLD.png">
+                                <source src="" type="video/mp4">
+                                Tu navegador no soporta el elemento de video.
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Denuncia a KatariGold S.R.L.</h3>
+                            <p>Denuncia a la empresa comercializadora por exportación de oro sin pagar regalías mineras.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Hoja de Vida -->
+        <section class="section hoja-vida">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Hoja de Vida</h2>
+                </div>
+                <div class="cv-container">
+                    <!-- Datos Personales -->
+                    <div class="cv-section">
+                        <h3 class="cv-section-title"><i class="fas fa-user"></i> Datos Personales</h3>
+                        <div class="cv-item">
+                            <h4>Esteban Alfredo Pati Pari</h4>
+                            <p><strong>Lugar de Nacimiento:</strong> Provincia Murillo del Departamento de La Paz</p>
+                            <p><strong>Fecha de Nacimiento:</strong> 08 de Mayo de 1990</p>
+                            <p><strong>Cédula de Identidad:</strong> 4367895 L.P.</p>
+                            <p><strong>Estado Civil:</strong> Casado</p>
+                            <p><strong>Dirección:</strong> Nº 1084, Av. Raúl Otero Reich, z/ San Juan 24 de junio, Ciudad de El Alto</p>
+                            <p><strong>Teléfono:</strong> 2 836498</p>
+                            <p><strong>Celular:</strong> 74029917</p>
+                            <p><strong>Correo:</strong> patiesteban810@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Formación Académica -->
+                    <div class="cv-section">
+                        <h3 class="cv-section-title"><i class="fas fa-graduation-cap"></i> Formación Académica</h3>
+                        <div class="cv-item">
+                            <h4>Ingeniería en Petróleo, Gas y Procesos</h4>
+                            <p class="date">2010 - 2015</p>
+                            <p>Universidad Mayor de San Andrés – Facultad de Ingeniería</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Maestría en Desarrollo Económico (Egresado)</h4>
+                            <p class="date">2017 – 2018</p>
+                            <p>Universidad Mayor de San Andrés – CIDES UMSA</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Maestrante en Inteligencia Artificial y Machine Learning</h4>
+                            <p class="date">2024 – 2025</p>
+                            <p>Universidad Pública de El Alto</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Maestrante en Energías Renovables y Eficiencia Energética</h4>
+                            <p class="date">2024 – 2025</p>
+                            <p>Universidad Nacional Siglo XX</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experiencia Laboral -->
+                    <div class="cv-section">
+                        <h3 class="cv-section-title"><i class="fas fa-briefcase"></i> Experiencia Laboral</h3>
+                        <div class="cv-item">
+                            <h4>Asesor Especializado</h4>
+                            <p class="date">Diciembre 2023 – Actualmente</p>
+                            <p>Empresa Luzoriente S.A.</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Director de Gestión Institucional</h4>
+                            <p class="date">Junio 2023 - Octubre 2023</p>
+                            <p>Ministerio de Obras Públicas Vías Bolivia</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Secretario Departamental de Minería, Metalurgia e Hidrocarburos</h4>
+                            <p class="date">Noviembre 2019 – Abril 2021</p>
+                            <p>Gobierno Autónomo Departamental de La Paz</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Presidente del COMINGOB</h4>
+                            <p class="date">2020 – 2021</p>
+                            <p>Consejo Minero de Gobernaciones</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Reconocimientos -->
+                    <div class="cv-section">
+                        <h3 class="cv-section-title"><i class="fas fa-trophy"></i> Reconocimientos</h3>
+                        <div class="cv-item">
+                            <h4>Reconocimiento a buen trabajo</h4>
+                            <p class="date">2021</p>
+                            <p>Federación Departamental de Cooperativas Mineras de La Paz</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Trabajo eficiente como Secretario Departamental</h4>
+                            <p class="date">Diciembre 2020</p>
+                            <p>Gobierno Autónomo Departamental de La Paz</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Segundo mejor estudiante</h4>
+                            <p class="date">2014</p>
+                            <p>Facultad de Ingeniería, Universidad Mayor de San Andrés</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Conocimientos Informáticos -->
+                    <div class="cv-section">
+                        <h3 class="cv-section-title"><i class="fas fa-laptop-code"></i> Conocimientos Informáticos</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item">Adobe Premiere Pro</div>
+                            <div class="skill-item">Sony Vegas Pro</div>
+                            <div class="skill-item">Autocad</div>
+                            <div class="skill-item">Microsoft Office</div>
+                            <div class="skill-item">ArcGIS</div>
+                            <div class="skill-item">Qgis</div>
+                            <div class="skill-item">Hysys</div>
+                            <div class="skill-item">HTML, CSS JavaScript</div>
+                            <div class="skill-item">Python</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Idiomas -->
+                    <div class="cv-section">
+                        <h3 class="cv-section-title"><i class="fas fa-language"></i> Conocimientos de Idiomas</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item">Castellano (Nativo)</div>
+                            <div class="skill-item">Inglés (Medio)</div>
+                            <div class="skill-item">Aymara (Medio)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ESTEBAN</h3>
+                    <p>Candidato a la Alcaldía de El Alto</p>
+                    <p>Un futuro mejor para todos los alteños</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="biografia.html"><i class="fas fa-chevron-right"></i> Biografía</a></li>
+                        <li><a href="propuestas.html"><i class="fas fa-chevron-right"></i> Propuestas</a></li>
+                        <li><a href="noticias.html"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="participa.html"><i class="fas fa-chevron-right"></i> Participa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal y Transparencia</h3>
+                    <!--<ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Transparencia de Campaña</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Financiamiento</a></li>
+                    </ul>-->
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nº 1084, Av. Raúl Otero Reich, z/ San Juan 24 de junio, Ciudad de El Alto</li>
+                        <li><i class="fas fa-map"></i> Distrito 8, El Alto</li>
+                        <li><i class="fas fa-envelope"></i> patiesteban810@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (591) 74029917</li>
+                        <li><i class="fas fa-phone"></i> (591) 2 836498</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ESTEBAN PATI - Candidato a la Alcaldía de El Alto. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.remove('active');
+            });
+        });
+
+        // Scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Configuración de partículas JS para todas las secciones
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 100,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+     <style>
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    border-radius: 50px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.whatsapp-float i {
+    color: white;
+    font-size: 30px;
+}
+</style>
+
+<!-- Agrega Font Awesome en el <head> de tu página -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<a href="https://wa.me/+59174029917" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>
